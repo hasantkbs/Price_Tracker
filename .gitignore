@@ -9,3 +9,12 @@ env/
 .venv/
 venv/
 venv.bak/
+
+# Xcode / XcodeGen build çıktıları — DerivedData türevi, kaynak kontrolüne dahil edilmemeli
+# (TagTrackApp/build/, build-release/, build-simulator/, build-ump-check/ gibi klasörler
+# bu depoda zaten mevcut ve izlenmiyordu; mevcut dosyalar SİLİNMEDİ, yalnızca bundan sonra
+# yanlışlıkla `git add` ile eklenmeleri engelleniyor).
+build/
+build-*/
+DerivedData/
+*.xcuserstate

@@ -1,0 +1,135 @@
+import AppTrackingTransparency
+import GoogleMobileAds
+import UIKit
+
+/// AdMob, kişiselleştirilmiş reklamlar için IDFA'yı kullanabildiğinden (App Store'un
+/// "tracking" tanımına girer), reklam SDK'sı yalnızca ATT izin diyaloğu kullanıcıya
+/// gösterilip yanıtlandıktan (veya durum zaten belirlenmiş olduktan) SONRA başlatılır.
+/// Bu sıralama, "ATT izni herhangi bir izleme başlamadan önce gösterilmelidir"
+/// kuralını garanti eder.
+@MainActor
+enum TrackingAuthorizationService {
+    /// Kullanıcı arayüzünde gösterilecek, AppTrackingTransparency'e bağımlı olmayan durum.
+    enum Choice: Equatable {
+        case notDetermined
+        case authorized
+        case denied
+        case restricted
+    }
+
+    private static var didStartAds = false
+    private static var isRequestingAuthorization = false
+    private static var didBecomeActiveObserver: NSObjectProtocol?
+
+    static var choice: Choice {
+        switch ATTrackingManager.trackingAuthorizationStatus {
+        case .authorized:    return .authorized
+        case .denied:        return .denied
+        case .restricted:    return .restricted
+        case .notDetermined: return .notDetermined
+        @unknown default:    return .notDetermined
+        }
+    }
+
+    /// Uygulama açılışında çağrılır (ContentView.onAppear ve scenePhase == .active).
+    static func requestAndStartAdsIfNeeded() {
+        guard !didStartAds, !isRequestingAuthorization else { return }
+
+        guard choice == .notDetermined else {
+            // Kullanıcı daha önce yanıt verdi ya da cihazda "Uygulamaların İzlemeyi
+            // İstemesine İzin Ver" kapalı (.restricted). iOS bu durumda diyaloğu bir daha
+            // göstermez; reklamları başlatabiliriz (izin yoksa AdMob IDFA'sız, yani
+            // kişiselleştirilmemiş reklam sunar).
+            startAds()
+            return
+        }
+
+        // ATT diyaloğu YALNIZCA uygulama ön planda ve `.active` iken gösterilir. Uygulama
+        // aktif değilken `requestTrackingAuthorization` çağrılırsa sistem diyaloğu HİÇ
+        // göstermez ve completion'ı mevcut durumla hemen çağırır. Eski kodda completion
+        // `startAds()` çağırıp `didStartAds`'i true yaptığından, bu tek başarısız deneme
+        // diyaloğun o oturumda bir daha hiç gösterilememesine yol açıyordu.
+        //
+        // iPad'de sahne açılışta bir süre `.inactive` kalabiliyor (Split View / Slide Over /
+        // Stage Manager, ya da odaklanmamış sahnede açılış), dolayısıyla bu senaryo
+        // iPadOS'ta kolayca tetikleniyor — Apple'ın "iPadOS 26.6.1'de ATT izin isteğini
+        // bulamadık" bulgusunun uygulama tarafındaki en olası nedeni budur.
+        //
+        // Aktif değilsek isteği harcamak yerine bir sonraki aktifleşmeyi bekliyoruz.
+        guard UIApplication.shared.applicationState == .active else {
+            observeDidBecomeActive()
+            return
+        }
+
+        performRequest()
+    }
+
+    /// Ayarlar ekranındaki "Kişiselleştirilmiş Reklamlar" satırından, kullanıcı dokunuşuyla
+    /// çağrılır. Durum henüz belirlenmemişse sistem ATT diyaloğunu gösterir; belirlenmişse
+    /// iOS diyaloğu bir daha göstermeyeceği için kullanıcı sistem Ayarlar'ına yönlendirilir.
+    ///
+    /// Bu izni TEKRAR TEKRAR İSTEMEZ: `.notDetermined` dışındaki hiçbir durumda
+    /// `requestTrackingAuthorization` çağrılmaz.
+    /// - Parameter onDecision: Kullanıcı diyaloğu yanıtladıktan sonra ana aktörde çağrılır
+    ///   (arayüzün gösterilen durumu tazelemesi için). Sistem Ayarlar'a yönlendirme
+    ///   durumunda çağrılmaz; o senaryoyu `scenePhase == .active` tazeler.
+    static func presentTrackingChoice(onDecision: (() -> Void)? = nil) {
+        guard choice == .notDetermined else {
+            openSystemSettings()
+            return
+        }
+        guard !isRequestingAuthorization else { return }
+        performRequest(onDecision: onDecision)
+    }
+
+    private static func performRequest(onDecision: (() -> Void)? = nil) {
+        isRequestingAuthorization = true
+        ATTrackingManager.requestTrackingAuthorization { _ in
+            Task { @MainActor in
+                isRequestingAuthorization = false
+                // İzin verilsin ya da verilmesin reklamlar başlar; izin yoksa AdMob IDFA'sız
+                // (kişiselleştirilmemiş) reklam sunar. İzin reddedildiğinde uygulamanın
+                // hiçbir işlevi kısıtlanmaz.
+                startAds()
+                onDecision?()
+            }
+        }
+    }
+
+    private static func observeDidBecomeActive() {
+        guard didBecomeActiveObserver == nil else { return }
+        didBecomeActiveObserver = NotificationCenter.default.addObserver(
+            forName: UIApplication.didBecomeActiveNotification,
+            object: nil,
+            queue: .main
+        ) { _ in
+            Task { @MainActor in
+                stopObservingDidBecomeActive()
+                requestAndStartAdsIfNeeded()
+            }
+        }
+    }
+
+    private static func stopObservingDidBecomeActive() {
+        guard let token = didBecomeActiveObserver else { return }
+        NotificationCenter.default.removeObserver(token)
+        didBecomeActiveObserver = nil
+    }
+
+    private static func openSystemSettings() {
+        guard let url = URL(string: UIApplication.openSettingsURLString),
+              UIApplication.shared.canOpenURL(url) else { return }
+        UIApplication.shared.open(url)
+    }
+
+    private static func startAds() {
+        guard !didStartAds else { return }
+        didStartAds = true
+        stopObservingDidBecomeActive()
+        GADMobileAds.sharedInstance().start { _ in
+            Task { @MainActor in
+                AdService.shared.preloadAll()
+            }
+        }
+    }
+}

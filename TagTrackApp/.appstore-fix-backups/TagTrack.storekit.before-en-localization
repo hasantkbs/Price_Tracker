@@ -1,0 +1,37 @@
+{
+  "identifier" : "CAB54903-FC81-4F39-8AA1-909785B1BCCA",
+  "nonRenewingSubscriptions" : [],
+  "products" : [
+    {
+      "displayPrice" : "49.99",
+      "familyShareable" : false,
+      "internalID" : "49443EDD-2716-4F0B-8E6D-24D12AB8DFAE",
+      "localizations" : [
+        {
+          "description" : "Reklamsız kullanım ve sınırsız ürün takibi",
+          "displayName" : "TagTrack Premium",
+          "locale" : "tr_TR"
+        }
+      ],
+      "productID" : "TagTrackPurchase",
+      "referenceName" : "TagTrack Premium",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : {
+    "_askToBuyEnabled" : false,
+    "_billingIssuesEnabled" : false,
+    "_disableDialogs" : false,
+    "_editorMode" : true,
+    "_failTransactionsEnabled" : false,
+    "_lockdownDeviceEnabled" : false,
+    "_locale" : "tr_TR",
+    "_storefront" : "TUR",
+    "_storeKitErrors" : []
+  },
+  "subscriptionGroups" : [],
+  "version" : {
+    "major" : 3,
+    "minor" : 0
+  }
+}

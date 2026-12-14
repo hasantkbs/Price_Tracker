@@ -4,16 +4,18 @@ import UIKit
 struct ProductsView: View {
     @StateObject private var viewModel = ProductsViewModel()
     @ObservedObject private var premiumStore = PremiumStoreService.shared
+    @ObservedObject private var langManager = LanguageManager.shared
     @State private var showAddProduct = false
     @State private var showProductLimitAlert = false
+    @State private var showPremium = false
 
     var body: some View {
-        NavigationView {
+        NavigationStack {
             VStack(spacing: 0) {
                 // ── Ürün listesi ────────────────────────────────────────────
                 Group {
                     if viewModel.products.isEmpty {
-                        EmptyProductsView()
+                        EmptyProductsView(onAdd: handleAddTapped)
                     } else {
                         productList
                     }
@@ -36,26 +38,40 @@ struct ProductsView: View {
                 ToolbarItem(placement: .navigationBarLeading) {
                     if viewModel.isLoading {
                         ProgressView().scaleEffect(0.8)
+                    } else if !premiumStore.isPremium {
+                        Button {
+                            showPremium = true
+                        } label: {
+                            Image(systemName: "crown.fill")
+                                .foregroundColor(.orange)
+                        }
+                        .accessibilityLabel("Upgrade to Premium".localized())
+                        // Geri yükleme/satın alma sürerken sheet açılmasın: işlemin sonucu
+                        // sheet'in sunum geçişi sırasında gelip alert ile çakışabilir.
+                        .disabled(premiumStore.isPurchasing)
                     }
                 }
             }
             .sheet(isPresented: $showAddProduct) {
                 AddProductView { viewModel.loadProducts() }
             }
-            .alert("Hata", isPresented: Binding(
+            .sheet(isPresented: $showPremium) {
+                PremiumView()
+            }
+            .alert("Error".localized(), isPresented: Binding(
                 get: { viewModel.errorMessage != nil },
                 set: { if !$0 { viewModel.clearError() } }
             )) {
-                Button("Tamam") { viewModel.clearError() }
+                Button("OK".localized()) { viewModel.clearError() }
             } message: {
-                Text(viewModel.errorMessage ?? "")
+                Text(viewModel.errorMessage?.localized() ?? "")
             }
             .onAppear { viewModel.loadProducts() }
             .refreshable { await viewModel.checkAllPrices() }
-            .alert("Ürün Limiti", isPresented: $showProductLimitAlert) {
-                Button("Tamam", role: .cancel) {}
+            .alert("Product Limit".localized(), isPresented: $showProductLimitAlert) {
+                Button("OK".localized(), role: .cancel) {}
             } message: {
-                Text("Ücretsiz planda en fazla \(PremiumStoreService.freeProductLimit) ürün ekleyebilirsiniz. Premium ile sınırsız takip edin.")
+                Text("Free Plan Limit Message %lld".localized(with: [PremiumStoreService.freeProductLimit]))
             }
         }
     }
@@ -94,14 +110,14 @@ struct ProductsView: View {
                     Button(role: .destructive) {
                         viewModel.deleteProduct(id: product.id)
                     } label: {
-                        Label("Sil", systemImage: "trash")
+                        Label("Delete".localized(), systemImage: "trash")
                     }
                 }
                 .swipeActions(edge: .leading, allowsFullSwipe: false) {
                     Button {
                         Task { await viewModel.checkPrice(for: product) }
                     } label: {
-                        Label("Kontrol Et", systemImage: "arrow.clockwise")
+                        Label("Check Now".localized(), systemImage: "arrow.clockwise")
                     }
                     .tint(.blue)
                 }
@@ -114,17 +130,14 @@ struct ProductsView: View {
 // MARK: - Boş durum
 
 struct EmptyProductsView: View {
+    let onAdd: () -> Void
+
     var body: some View {
-        VStack(spacing: 16) {
-            Text("Takip Edilen Ürün Yok")
-                .font(.title3).fontWeight(.semibold)
-                .foregroundColor(.secondary)
-            Text("Sağ üstteki + butonuna basarak\nbir ürün ekleyin.")
-                .font(.subheadline)
-                .foregroundColor(.secondary)
-                .multilineTextAlignment(.center)
+        Button(action: onAdd) {
+            Image(systemName: "plus.circle.fill")
+                .font(.system(size: 64))
+                .foregroundColor(.blue)
         }
-        .padding()
         .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 }

@@ -25,8 +25,8 @@ struct ProductRowView: View {
             }
 
             HStack(spacing: 20) {
-                priceColumn(label: "Mevcut", value: product.currentPrice, color: currentPriceColor)
-                priceColumn(label: "Hedef",  value: product.targetPrice,  color: .blue)
+                priceColumn(label: "Current", value: product.currentPrice, color: currentPriceColor)
+                priceColumn(label: "Target",  value: product.targetPrice,  color: .blue)
                 if let alert = product.alertPrice {
                     priceColumn(label: "Alarm", value: alert, color: .orange)
                 }
@@ -37,7 +37,7 @@ struct ProductRowView: View {
             }
 
             if let date = product.lastCheckedAt {
-                Text("Son kontrol: \(shortDate(date))")
+                Text("Last checked: %@".localized(with: shortDate(date)))
                     .font(.caption2)
                     .foregroundColor(.secondary)
             }
@@ -48,9 +48,9 @@ struct ProductRowView: View {
     @ViewBuilder
     private func priceColumn(label: String, value: Double?, color: Color) -> some View {
         VStack(alignment: .leading, spacing: 1) {
-            Text(label).font(.caption2).foregroundColor(.secondary)
+            Text(label.localized()).font(.caption2).foregroundColor(.secondary)
             if let v = value {
-                Text(String(format: "%.2f ₺", v))
+                Text(Currency.format(v, currency: product.currency))
                     .font(.subheadline)
                     .fontWeight(.semibold)
                     .foregroundColor(color)

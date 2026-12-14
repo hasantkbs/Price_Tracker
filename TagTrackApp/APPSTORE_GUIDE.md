@@ -1,7 +1,7 @@
 # App Store Gönderim Rehberi — Price Tracker (Fiyat Takibi)
 
 ## Proje Referansı
-- Bundle ID: `com.algorix.pricetracker`
+- Bundle ID: `com.tagtrack.app`
 - Display Name: `Fiyat Takibi`
 - iOS Deployment Target: 16.0
 - Marketing Version: 1.0.0 (Build 1)
@@ -21,7 +21,7 @@ configs:
     GAD_REWARDED_UNIT_ID: "ca-app-pub-XXXXXXXX/XXXXX"  # ← gerçek Rewarded Unit ID
 ```
 
-**Dosya:** `Sources/PriceTracker/Services/AdService.swift` (satır 23-29)
+**Dosya:** `Sources/TagTrack/Services/AdService.swift` (satır 23-29)
 
 ```swift
 enum AdUnitID {
@@ -32,7 +32,7 @@ enum AdUnitID {
 ```
 
 AdMob hesabında:
-1. App Store'a yükleyeceğiniz bundle ID (`com.algorix.pricetracker`) ile yeni uygulama oluşturun
+1. App Store'a yükleyeceğiniz bundle ID (`com.tagtrack.app`) ile yeni uygulama oluşturun
 2. Üç reklam birimi (Banner, Rewarded, Interstitial) tanımlayın
 3. ID'leri yukarıdaki yerlere yazın
 
@@ -52,7 +52,7 @@ AdMob reklamları IDFA kullanıyorsa ATT zorunludur.
 <true/>  <!-- false iken true yapın -->
 ```
 
-**PriceTrackerApp.swift'e ATT izin çağrısı ekleyin:**
+**TagTrackApp.swift'e ATT izin çağrısı ekleyin:**
 ```swift
 import AppTrackingTransparency
 
@@ -91,14 +91,14 @@ NSAppTransportSecurity:
 ### 4. In-App Purchase (Premium) — Eksik
 
 `project.yml` içinde premium IAP ürün kimliği tanımlı:
-- `IAP_PREMIUM_PRODUCT_ID: com.algorix.pricetracker.premium`
+- `IAP_PREMIUM_PRODUCT_ID: TagTrackPurchase`
 
 Ancak `SettingsViewModel.swift` içinde StoreKit satın alma kodu **hiç implemente edilmemiş**.
 
 **Yapılması gerekenler:**
 1. StoreKit (StoreKit 2) ile `Product` sorgulama ve satın alma akışı ekleyin
 2. `SettingsView.swift` içinde "Premium'a Yükselt" butonu ekleyin
-3. App Store Connect'te `com.algorix.pricetracker.premium` ürününü oluşturun
+3. App Store Connect'te `TagTrackPurchase` ürününü oluşturun
 4. Test ortamında sandbox tester ile doğrulayın
 
 ### 5. Version Numarası Çelişkisi
@@ -168,7 +168,7 @@ Info.plist'te 15 SKAdNetwork ID'si tanımlı. Google'ın güncel listesini https
 
 ### 11. Entitlements Dosyası
 
-`PriceTracker.entitlements` dosyası boş (`<dict/>`). Uygulamanın ihtiyacı yoksa sorun değil, ancak ileride push notification, iCloud vb. eklenirse güncellenmelidir.
+`TagTrack.entitlements` dosyası boş (`<dict/>`). Uygulamanın ihtiyacı yoksa sorun değil, ancak ileride push notification, iCloud vb. eklenirse güncellenmelidir.
 
 ### 12. App Store Connect Metadata (Kod Dışı)
 
@@ -180,7 +180,7 @@ Aşağıdaki öğeler App Store Connect'te manuel girilir, kodda bulunmaz:
 | Anahtar Kelimeler | fiyat takip, price tracker, indirim, alarm, e-ticaret |
 | Destek URL | https://algorix.com.tr |
 | Pazarlama URL | https://algorix.com.tr/pricetracker |
-| Gizlilik Politikası URL | https://algorix.com.tr/privacy |
+| Gizlilik Politikası URL | https://privacy.algorixstudio.com |
 | Yasal Şartlar URL | https://algorix.com.tr/terms |
 | İletişim | Geliştirici adı: Algorix |
 

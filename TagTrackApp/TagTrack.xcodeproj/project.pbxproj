@@ -10,38 +10,50 @@
 		0479E39EEE6A01C33D3800A2 /* ProductsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AD4DB6E435BF660CDE73B60 /* ProductsView.swift */; };
 		06811B4FA69DCD32B409F077 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = F36F65154B3345859168F92D /* PrivacyInfo.xcprivacy */; };
 		1FFD98A6082D5348CB5AF819 /* WebScraperService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E85DC806358786E98F04A17 /* WebScraperService.swift */; };
+		3449A9CFBA6418E696B9B182 /* GoogleUserMessagingPlatform in Frameworks */ = {isa = PBXBuildFile; productRef = 8CC18CE9939D1A99EC1D2AA8 /* GoogleUserMessagingPlatform */; };
 		355B88FC003CCE025F69660A /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F21D8F289FAE065C3095E9E /* NotificationService.swift */; };
 		361FA5F285F81EAE160CC401 /* ProductRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56B803D7729D2FA0853698C2 /* ProductRowView.swift */; };
+		3E7F9B016373787F87AEFAF6 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 3713308D912DB1140980A4AF /* Localizable.strings */; };
 		3F50B42DF507DDE6E516865E /* PremiumStoreService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FA8AF1535B2F0FE63FC1F48 /* PremiumStoreService.swift */; };
 		407839EA2A7D3CC7B569B4CF /* BannerAdView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C71DDDB117585CA1709035F8 /* BannerAdView.swift */; };
 		51EAF148D865217C2E37FCDB /* EditProductView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19D378A69F464531EAA95FBE /* EditProductView.swift */; };
 		52953F6A08ADAA81F9687A96 /* PriceCheckService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24C324D0D10C982D4AC8EF70 /* PriceCheckService.swift */; };
 		57DCA221D65694E4ECBB64C4 /* TrackingAuthorizationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 623DBF0B238A501BB80F2A05 /* TrackingAuthorizationService.swift */; };
+		816FF4BE8F4609CB49148436 /* Currency.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B61E8216E7F9101E232C8E7 /* Currency.swift */; };
 		83DC04DF2696D64C0022F488 /* LegalViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FF5FBDF487018D109E0BAD2 /* LegalViews.swift */; };
 		84BFD3A2553343DF1D99C792 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CA6F3B3CDB35DDFEFBAC155 /* SettingsView.swift */; };
 		88D094A4831A16562B054D98 /* GoogleMobileAds in Frameworks */ = {isa = PBXBuildFile; productRef = 4D702584162E29C9448DC4F7 /* GoogleMobileAds */; };
 		894F19AFAE680AC04A45A5E8 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F4F38F4F1941A6D3A0E33AC /* ContentView.swift */; };
 		8CFA26DF8FAB7B3F28E41CBD /* AdService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28E03AC3BAC58EC70662A35A /* AdService.swift */; };
 		90AA004EA9244BD4481C8C2C /* BackgroundPriceCheckService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70DBCD65FA98C99CEDF31F48 /* BackgroundPriceCheckService.swift */; };
+		9D9279D408F5AEF911D172A8 /* LocalizationExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03202E98E629DFCE5E1F2651 /* LocalizationExtensions.swift */; };
+		9DBE9D0B3BFBBFF2A8E0CA28 /* PremiumView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1EE45F9ACA08E7994A10FFD5 /* PremiumView.swift */; };
 		B1B84B273A9A07E9F557F090 /* AddProductView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14B97FDD187336BB7497440A /* AddProductView.swift */; };
 		B9AAFC207FA9F6786A5B7086 /* Product.swift in Sources */ = {isa = PBXBuildFile; fileRef = 961057DFCB7E8075257E1C3D /* Product.swift */; };
 		BA598264F7A74143C0061EC4 /* SettingsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = CFA67C4A9EDACA91D6244C38 /* SettingsViewModel.swift */; };
 		CA5B44821D2CD951BA64C42F /* TagTrackApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB40097FF1BA636F221421B5 /* TagTrackApp.swift */; };
+		D879DB17A3F46279240DBBA1 /* ConsentService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75CAB65BFE84CD9A130B45DC /* ConsentService.swift */; };
 		DD97E591EFAED09666799D23 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = E6DCD71947FB326A5F7989BC /* Assets.xcassets */; };
 		DEEDB36580ABA4DD284F178D /* LocalStorageService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4E47992CACE244D0F4C60E5 /* LocalStorageService.swift */; };
 		F26C97C73F802F92DF752584 /* SplashView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 249C827994899AA863CD2CBC /* SplashView.swift */; };
 		F3E3425B731757FCEDE77860 /* ProductsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E6BA17A072FC2C39C2A8635 /* ProductsViewModel.swift */; };
+		FC27310E43EB602288911268 /* LanguageManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16F1D412D180C054CDFC8B47 /* LanguageManager.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		03202E98E629DFCE5E1F2651 /* LocalizationExtensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalizationExtensions.swift; sourceTree = "<group>"; };
+		0B61E8216E7F9101E232C8E7 /* Currency.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Currency.swift; sourceTree = "<group>"; };
 		14B97FDD187336BB7497440A /* AddProductView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddProductView.swift; sourceTree = "<group>"; };
+		16F1D412D180C054CDFC8B47 /* LanguageManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LanguageManager.swift; sourceTree = "<group>"; };
 		19D378A69F464531EAA95FBE /* EditProductView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditProductView.swift; sourceTree = "<group>"; };
 		1E85DC806358786E98F04A17 /* WebScraperService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebScraperService.swift; sourceTree = "<group>"; };
+		1EE45F9ACA08E7994A10FFD5 /* PremiumView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PremiumView.swift; sourceTree = "<group>"; };
 		1FF5FBDF487018D109E0BAD2 /* LegalViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LegalViews.swift; sourceTree = "<group>"; };
 		249C827994899AA863CD2CBC /* SplashView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplashView.swift; sourceTree = "<group>"; };
 		24C324D0D10C982D4AC8EF70 /* PriceCheckService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PriceCheckService.swift; sourceTree = "<group>"; };
 		28E03AC3BAC58EC70662A35A /* AdService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdService.swift; sourceTree = "<group>"; };
 		2AD4DB6E435BF660CDE73B60 /* ProductsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProductsView.swift; sourceTree = "<group>"; };
+		2C9EA95582445BCF3B82CAAC /* tr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = tr; path = tr.lproj/Localizable.strings; sourceTree = "<group>"; };
 		2F21D8F289FAE065C3095E9E /* NotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationService.swift; sourceTree = "<group>"; };
 		4C25346C8DD151A53FF704B3 /* TagTrack.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = TagTrack.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		56B803D7729D2FA0853698C2 /* ProductRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProductRowView.swift; sourceTree = "<group>"; };
@@ -49,7 +61,9 @@
 		5F4F38F4F1941A6D3A0E33AC /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		623DBF0B238A501BB80F2A05 /* TrackingAuthorizationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackingAuthorizationService.swift; sourceTree = "<group>"; };
 		70DBCD65FA98C99CEDF31F48 /* BackgroundPriceCheckService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackgroundPriceCheckService.swift; sourceTree = "<group>"; };
+		75CAB65BFE84CD9A130B45DC /* ConsentService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConsentService.swift; sourceTree = "<group>"; };
 		7E6BA17A072FC2C39C2A8635 /* ProductsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProductsViewModel.swift; sourceTree = "<group>"; };
+		8DCFD0E2DB96C11E98FEBC0D /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
 		8FA8AF1535B2F0FE63FC1F48 /* PremiumStoreService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PremiumStoreService.swift; sourceTree = "<group>"; };
 		961057DFCB7E8075257E1C3D /* Product.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Product.swift; sourceTree = "<group>"; };
 		B4E47992CACE244D0F4C60E5 /* LocalStorageService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalStorageService.swift; sourceTree = "<group>"; };
@@ -66,6 +80,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				88D094A4831A16562B054D98 /* GoogleMobileAds in Frameworks */,
+				3449A9CFBA6418E696B9B182 /* GoogleUserMessagingPlatform in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -77,6 +92,9 @@
 			children = (
 				28E03AC3BAC58EC70662A35A /* AdService.swift */,
 				70DBCD65FA98C99CEDF31F48 /* BackgroundPriceCheckService.swift */,
+				75CAB65BFE84CD9A130B45DC /* ConsentService.swift */,
+				16F1D412D180C054CDFC8B47 /* LanguageManager.swift */,
+				03202E98E629DFCE5E1F2651 /* LocalizationExtensions.swift */,
 				B4E47992CACE244D0F4C60E5 /* LocalStorageService.swift */,
 				2F21D8F289FAE065C3095E9E /* NotificationService.swift */,
 				8FA8AF1535B2F0FE63FC1F48 /* PremiumStoreService.swift */,
@@ -94,6 +112,7 @@
 				C71DDDB117585CA1709035F8 /* BannerAdView.swift */,
 				19D378A69F464531EAA95FBE /* EditProductView.swift */,
 				1FF5FBDF487018D109E0BAD2 /* LegalViews.swift */,
+				1EE45F9ACA08E7994A10FFD5 /* PremiumView.swift */,
 				56B803D7729D2FA0853698C2 /* ProductRowView.swift */,
 				2AD4DB6E435BF660CDE73B60 /* ProductsView.swift */,
 				5CA6F3B3CDB35DDFEFBAC155 /* SettingsView.swift */,
@@ -106,6 +125,7 @@
 			isa = PBXGroup;
 			children = (
 				E6DCD71947FB326A5F7989BC /* Assets.xcassets */,
+				3713308D912DB1140980A4AF /* Localizable.strings */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -154,6 +174,7 @@
 		FB6F37B929C0EB95AEA41766 /* Models */ = {
 			isa = PBXGroup;
 			children = (
+				0B61E8216E7F9101E232C8E7 /* Currency.swift */,
 				961057DFCB7E8075257E1C3D /* Product.swift */,
 			);
 			path = Models;
@@ -177,6 +198,7 @@
 			name = TagTrack;
 			packageProductDependencies = (
 				4D702584162E29C9448DC4F7 /* GoogleMobileAds */,
+				8CC18CE9939D1A99EC1D2AA8 /* GoogleUserMessagingPlatform */,
 			);
 			productName = TagTrack;
 			productReference = 4C25346C8DD151A53FF704B3 /* TagTrack.app */;
@@ -191,6 +213,10 @@
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1430;
 				TargetAttributes = {
+					FC7483768822CC5C2A668741 = {
+						DevelopmentTeam = U9Q5A2QGPJ;
+						ProvisioningStyle = Automatic;
+					};
 				};
 			};
 			buildConfigurationList = 887B0919571E390BCCAC2EFE /* Build configuration list for PBXProject "TagTrack" */;
@@ -199,11 +225,13 @@
 			knownRegions = (
 				Base,
 				en,
+				tr,
 			);
 			mainGroup = 59E28380CD44C1178A5A54FF;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				68507D4CA8726896545AB789 /* XCRemoteSwiftPackageReference "swift-package-manager-google-mobile-ads" */,
+				4BB921CDA2C37D0F00DDDD3E /* XCRemoteSwiftPackageReference "swift-package-manager-google-user-messaging-platform" */,
 			);
 			preferredProjectObjectVersion = 77;
 			projectDirPath = "";
@@ -220,6 +248,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				DD97E591EFAED09666799D23 /* Assets.xcassets in Resources */,
+				3E7F9B016373787F87AEFAF6 /* Localizable.strings in Resources */,
 				06811B4FA69DCD32B409F077 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -235,12 +264,17 @@
 				B1B84B273A9A07E9F557F090 /* AddProductView.swift in Sources */,
 				90AA004EA9244BD4481C8C2C /* BackgroundPriceCheckService.swift in Sources */,
 				407839EA2A7D3CC7B569B4CF /* BannerAdView.swift in Sources */,
+				D879DB17A3F46279240DBBA1 /* ConsentService.swift in Sources */,
 				894F19AFAE680AC04A45A5E8 /* ContentView.swift in Sources */,
+				816FF4BE8F4609CB49148436 /* Currency.swift in Sources */,
 				51EAF148D865217C2E37FCDB /* EditProductView.swift in Sources */,
+				FC27310E43EB602288911268 /* LanguageManager.swift in Sources */,
 				83DC04DF2696D64C0022F488 /* LegalViews.swift in Sources */,
 				DEEDB36580ABA4DD284F178D /* LocalStorageService.swift in Sources */,
+				9D9279D408F5AEF911D172A8 /* LocalizationExtensions.swift in Sources */,
 				355B88FC003CCE025F69660A /* NotificationService.swift in Sources */,
 				3F50B42DF507DDE6E516865E /* PremiumStoreService.swift in Sources */,
+				9DBE9D0B3BFBBFF2A8E0CA28 /* PremiumView.swift in Sources */,
 				52953F6A08ADAA81F9687A96 /* PriceCheckService.swift in Sources */,
 				B9AAFC207FA9F6786A5B7086 /* Product.swift in Sources */,
 				361FA5F285F81EAE160CC401 /* ProductRowView.swift in Sources */,
@@ -257,26 +291,42 @@
 		};
 /* End PBXSourcesBuildPhase section */
 
+/* Begin PBXVariantGroup section */
+		3713308D912DB1140980A4AF /* Localizable.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				8DCFD0E2DB96C11E98FEBC0D /* en */,
+				2C9EA95582445BCF3B82CAAC /* tr */,
+			);
+			name = Localizable.strings;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
 /* Begin XCBuildConfiguration section */
 		0EE9FEC978457FC3FA928455 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = TagTrackIcon;
+				CLANG_ENABLE_CODE_COVERAGE = NO;
 				CODE_SIGN_ENTITLEMENTS = TagTrack.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				CURRENT_PROJECT_VERSION = 1;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 7;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = U9Q5A2QGPJ;
 				GAD_APP_ID = "ca-app-pub-2093076492549135~7958038767";
-				GAD_BANNER_UNIT_ID = "ca-app-pub-2093076492549135/5977753004";
-				GAD_INTERSTITIAL_UNIT_ID = "ca-app-pub-3940256099942544/4411468910";
-				GAD_REWARDED_UNIT_ID = "ca-app-pub-2093076492549135/4561719237";
-				IAP_PREMIUM_PRODUCT_ID = com.tagtrack.app.premium;
+				GAD_BANNER_UNIT_ID = "ca-app-pub-2093076492549135/6030032358";
+				GAD_INTERSTITIAL_UNIT_ID = "ca-app-pub-2093076492549135/7205337054";
+				GAD_REWARDED_UNIT_ID = "ca-app-pub-2093076492549135/7676110347";
+				IAP_PREMIUM_PRODUCT_ID = TagTrackPurchase;
 				INFOPLIST_FILE = Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 0.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.tagtrack.app;
 				PRODUCT_DISPLAY_NAME = TagTrack;
 				SDKROOT = iphoneos;
@@ -408,21 +458,25 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = TagTrackIcon;
+				CLANG_ENABLE_CODE_COVERAGE = NO;
 				CODE_SIGN_ENTITLEMENTS = TagTrack.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				CURRENT_PROJECT_VERSION = 1;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 7;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = U9Q5A2QGPJ;
 				GAD_APP_ID = "ca-app-pub-3940256099942544~1458002511";
 				GAD_BANNER_UNIT_ID = "ca-app-pub-3940256099942544/2934735716";
 				GAD_INTERSTITIAL_UNIT_ID = "ca-app-pub-3940256099942544/4411468910";
 				GAD_REWARDED_UNIT_ID = "ca-app-pub-3940256099942544/1712485313";
-				IAP_PREMIUM_PRODUCT_ID = com.tagtrack.app.premium;
+				IAP_PREMIUM_PRODUCT_ID = TagTrackPurchase;
 				INFOPLIST_FILE = Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 0.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.tagtrack.app;
 				PRODUCT_DISPLAY_NAME = TagTrack;
 				SDKROOT = iphoneos;
@@ -455,6 +509,14 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
+		4BB921CDA2C37D0F00DDDD3E /* XCRemoteSwiftPackageReference "swift-package-manager-google-user-messaging-platform" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/googleads/swift-package-manager-google-user-messaging-platform.git";
+			requirement = {
+				kind = exactVersion;
+				version = 2.7.0;
+			};
+		};
 		68507D4CA8726896545AB789 /* XCRemoteSwiftPackageReference "swift-package-manager-google-mobile-ads" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/googleads/swift-package-manager-google-mobile-ads";
@@ -470,6 +532,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 68507D4CA8726896545AB789 /* XCRemoteSwiftPackageReference "swift-package-manager-google-mobile-ads" */;
 			productName = GoogleMobileAds;
+		};
+		8CC18CE9939D1A99EC1D2AA8 /* GoogleUserMessagingPlatform */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 4BB921CDA2C37D0F00DDDD3E /* XCRemoteSwiftPackageReference "swift-package-manager-google-user-messaging-platform" */;
+			productName = GoogleUserMessagingPlatform;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

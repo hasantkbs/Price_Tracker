@@ -28,6 +28,9 @@ SELECTOR_STALE_THRESHOLD = 3
 
 # Fiyat mantık kontrolü: initial_price'ın kaç katına kadar kabul edilir
 PRICE_SANITY_FACTOR = 10.0
+# Makul fiyat aralığı: 0.1 TL - 10M TL (online ürünler için)
+MIN_REASONABLE_PRICE = 0.1
+MAX_REASONABLE_PRICE = 10_000_000.0
 
 
 # ── Strateji fonksiyonları ────────────────────────────────────────────────────
@@ -161,9 +164,13 @@ def _try_general(soup: BeautifulSoup):
 # ── Fiyat doğrulama ───────────────────────────────────────────────────────────
 
 def _is_sane(price: float, initial_price: float | None) -> bool:
-    """Fiyat, başlangıç fiyatının mantıklı bir katındaysa True döner."""
+    """Fiyat makul aralıkta ve başlangıç fiyatı varsa uyumlu mu kontrol et."""
+    if price <= 0:
+        return False
+    if price < MIN_REASONABLE_PRICE or price > MAX_REASONABLE_PRICE:
+        return False
     if initial_price is None or initial_price <= 0:
-        return price > 0
+        return True
     ratio = price / initial_price
     return (1 / PRICE_SANITY_FACTOR) <= ratio <= PRICE_SANITY_FACTOR
 
@@ -171,31 +178,31 @@ def _is_sane(price: float, initial_price: float | None) -> bool:
 def _pick_best(results: dict, initial_price: float | None) -> tuple[float, str]:
     """
     Strateji sonuçları arasından en güveniliri seç.
-    Önce tüm sonuçların doğrulanmış olanlarını birbirine yakınlık açısından karşılaştır.
+    Önce sanity check, sonra konsistensi kontrolü, en sonunda öncelik sırası.
     """
     priority = ["selector", "json_ld", "meta_tags", "microdata", "class_search", "general"]
     sane = {k: v for k, v in results.items() if _is_sane(v, initial_price)}
 
     if not sane:
-        # Sanity check geçilemeyen sonuçlar da yoksa tüm sonuçlara bak
-        sane = results
-
-    if not sane:
+        if results:
+            raise ValueError("Tüm stratejiler makul fiyat dışında sonuç döndü. URL'yi kontrol et.")
         raise ValueError("Hiçbir strateji geçerli fiyat bulamadı.")
 
-    # Birden fazla strateji varsa ve hepsi birbirine yakınsa en öncelikliyi döndür
+    # Birden fazla strateji varsa konsistensi kontrol
     values = list(sane.values())
-    avg = sum(values) / len(values)
-    consistent = {k: v for k, v in sane.items() if abs(v - avg) / (avg or 1) < 0.15}
-
-    pool = consistent if len(consistent) >= 2 else sane
+    if len(values) >= 2:
+        avg = sum(values) / len(values)
+        # %15 tolerans: +/- 15% fark kabul edilir
+        consistent = {k: v for k, v in sane.items() if abs(v - avg) / (avg or 1) < 0.15}
+        if consistent:
+            sane = consistent
 
     for key in priority:
-        if key in pool:
-            return pool[key], key
+        if key in sane:
+            return sane[key], key
 
-    key = next(iter(pool))
-    return pool[key], key
+    key = next(iter(sane))
+    return sane[key], key
 
 
 # ── Ana fiyat çekme fonksiyonu ────────────────────────────────────────────────

@@ -1,67 +1,79 @@
 import SwiftUI
 
 struct PrivacyPolicyView: View {
+    @ObservedObject private var langManager = LanguageManager.shared
+    
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
-                Text("Gizlilik Politikası")
+                Text("Privacy Policy".localized())
                     .font(.title).bold()
                 
-                Text("Son Güncelleme: 4 Haziran 2026")
+                Text("Last Updated: June 18, 2026".localized())
                     .font(.caption).foregroundColor(.secondary)
                 
+                if let url = URL(string: "https://privacy.algorixstudio.com") {
+                    Link(destination: url) {
+                        Label("View Online".localized(), systemImage: "safari")
+                            .font(.subheadline)
+                    }
+                    .padding(.bottom, 10)
+                }
+
                 Group {
-                    Text("1. Veri Toplama")
+                    Text("1. Data Collection".localized())
                         .font(.headline)
-                    Text("TagTrack, sadece takip ettiğiniz ürünlerin linklerini ve fiyat geçmişini yerel olarak cihazınızda veya kendi sunucumuzda saklar. Kişisel verileriniz izniniz olmadan üçüncü taraflarla paylaşılmaz.")
+                    Text("Privacy_DataCollection_Detail".localized())
                     
-                    Text("2. Reklamlar")
+                    Text("2. Advertisements".localized())
                         .font(.headline)
-                    Text("Uygulama, reklam göstermek için Google AdMob kullanır. AdMob, size daha ilgi çekici reklamlar sunmak için cihaz tanımlayıcılarını kullanabilir.")
+                    Text("Privacy_Ads_Detail".localized())
                     
-                    Text("3. İletişim")
+                    Text("3. Contact Us".localized())
                         .font(.headline)
-                    Text("Gizlilik politikamız hakkında sorularınız için uygulama üzerinden bizimle iletişime geçebilirsiniz.")
+                    Text("Privacy_Contact_Detail".localized())
                 }
                 
                 Spacer()
             }
             .padding()
         }
-        .navigationTitle("Gizlilik Politikası")
+        .navigationTitle("Privacy Policy".localized())
         .navigationBarTitleDisplayMode(.inline)
     }
 }
 
 struct TermsOfServiceView: View {
+    @ObservedObject private var langManager = LanguageManager.shared
+    
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
-                Text("Kullanım Şartları")
+                Text("Terms of Service".localized())
                     .font(.title).bold()
                 
-                Text("Son Güncelleme: 4 Haziran 2026")
+                Text("Last Updated: June 18, 2026".localized())
                     .font(.caption).foregroundColor(.secondary)
                 
                 Group {
-                    Text("1. Hizmet Kullanımı")
+                    Text("1. Service Usage".localized())
                         .font(.headline)
-                    Text("TagTrack, e-ticaret sitelerindeki fiyatları takip etmenize yardımcı olan bir araçtır. Fiyatların doğruluğu veya güncelliği konusunda garanti verilmez.")
+                    Text("Terms_Usage_Detail".localized())
                     
-                    Text("2. Abonelikler")
+                    Text("2. Subscriptions".localized())
                         .font(.headline)
-                    Text("Premium abonelikler reklamsız deneyim ve ek özellikler sunar. İptal işlemleri App Store üzerinden yapılmalıdır.")
+                    Text("Terms_Subs_Detail".localized())
                     
-                    Text("3. Sorumluluk Reddi")
+                    Text("3. Disclaimer".localized())
                         .font(.headline)
-                    Text("Uygulamanın kullanımından doğabilecek herhangi bir maddi kayıptan TagTrack sorumlu tutulamaz.")
+                    Text("Terms_Disclaimer_Detail".localized())
                 }
                 
                 Spacer()
             }
             .padding()
         }
-        .navigationTitle("Kullanım Şartları")
+        .navigationTitle("Terms of Service".localized())
         .navigationBarTitleDisplayMode(.inline)
     }
 }

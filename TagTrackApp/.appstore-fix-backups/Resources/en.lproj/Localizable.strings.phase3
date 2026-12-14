@@ -1,0 +1,142 @@
+/* Common */
+"OK" = "OK";
+"Cancel" = "Cancel";
+"Delete" = "Delete";
+"Error" = "Error";
+"Success" = "Success";
+"Save" = "Save";
+"Loading" = "Loading...";
+"Retry" = "Retry";
+"Done" = "Done";
+
+/* Settings View */
+"Settings" = "Settings";
+"Premium" = "Premium";
+"Upgrade to Premium" = "Upgrade to Premium";
+"Premium Active" = "Premium Active";
+"Restore Purchases" = "Restore Purchases";
+"Notifications" = "Notifications";
+"Price Alarm Notifications" = "Price Alarm Notifications";
+"Notifications Off" = "Notifications are off. Price alarms will not work.";
+"Check Interval" = "Check Interval";
+"Check Interval Footer" = "All products are checked when the app comes to the foreground. This interval is used for background checks.";
+"Premium Active Footer" = "Ad-free and unlimited product tracking.";
+"Upgrade to Premium Footer" = "Premium: ad-free experience and unlimited products.";
+"hours %lld" = "%lld hours";
+"Data" = "Data";
+"Delete All Data" = "Delete All Data";
+"Delete All Data Message" = "All tracked products and local settings will be permanently deleted.";
+"About" = "About";
+"App Version" = "App Version";
+"Developer" = "Developer";
+"Privacy Policy" = "Privacy Policy";
+"Terms of Service" = "Terms of Service";
+
+/* Products View */
+"Products" = "Products";
+"No Products Tracked" = "No Products Tracked";
+"Add Product Message" = "Add a product by tapping the + button in the top right.";
+"Free Plan Limit Message %lld" = "You can add up to %lld products in the free plan. Track unlimited with Premium.";
+"Product Limit" = "Product Limit";
+"Check Now" = "Check Now";
+
+/* Add/Edit Product View */
+"Add Product" = "Add Product";
+"Edit Product" = "Edit Product";
+"Product Link" = "Product Link";
+"URL Footer" = "We will fetch the price automatically after entering the URL.";
+"Fetch Price" = "Fetch Price";
+"Fetching Price" = "Fetching Price...";
+"Current Price" = "Current Price";
+"Target Price" = "Target Price";
+"Price Alarm" = "Price Alarm";
+"Alarm Price" = "Alarm Price";
+"Price History" = "Price History";
+"No History Yet" = "No history records yet.";
+"Product" = "Product";
+"Prices" = "Prices";
+"Alarm" = "Alarm";
+"Product Name" = "Product Name";
+"Product Name (Optional)" = "Product Name (Optional)";
+"Open Product Page" = "Open Product Page";
+"Initial Price" = "Initial Price";
+"Data Source" = "Data Source";
+"Check Price Now" = "Check Price Now";
+"Checking Price" = "Checking Price...";
+"Product Updated" = "Product Updated";
+"Refresh" = "Refresh";
+"Add" = "Add";
+"Target Price Footer" = "You can receive notifications when this price is reached.";
+"Enable Alarm" = "Enable Alarm";
+"Source %@" = "Source: %@";
+
+/* Product Row */
+"Current" = "Current";
+"Target" = "Target";
+"Alarm" = "Alarm";
+"Last checked: %@" = "Last checked: %@";
+
+/* Legal Views */
+"Last Updated: June 18, 2026" = "Last Updated: June 18, 2026";
+"1. Data Collection" = "1. Data Collection";
+"Privacy_DataCollection_Detail" = "TagTrack only stores the product URLs you add and their price history locally on your device. Your personal data is not shared with third parties without your permission.";
+"2. Advertisements" = "2. Advertisements";
+"Privacy_Ads_Detail" = "The app uses Google AdMob to display advertisements. AdMob may use device identifiers to show you more relevant ads.";
+"3. Contact Us" = "3. Contact Us";
+"Privacy_Contact_Detail" = "For questions, support requests, or anything about this privacy policy, email us at hasanntekbas@gmail.com.";
+"1. Service Usage" = "1. Service Usage";
+"Terms_Usage_Detail" = "TagTrack is a tool that helps you track prices on e-commerce sites. No guarantee is given regarding the accuracy or timeliness of the prices.";
+"2. Subscriptions" = "2. Subscriptions";
+"Terms_Subs_Detail" = "Premium subscriptions offer an ad-free experience and additional features. Cancellations must be made through the App Store.";
+"3. Disclaimer" = "3. Disclaimer";
+"Terms_Disclaimer_Detail" = "TagTrack cannot be held responsible for any financial loss arising from the use of the application.";
+
+/* Settings - Language */
+"App Language" = "App Language";
+"Select Language" = "Select Language";
+
+/* Splash */
+"App Tagline" = "SMART PRICE TRACKING";
+
+/* Legal Views - Link */
+"View Online" = "View Online";
+
+/* Scraper Errors */
+"Scraper Invalid URL" = "Invalid URL";
+"Scraper Network Error %@" = "Network error: %@";
+"Scraper Price Not Found" = "Price not found on the page";
+"Scraper HTTP Error %lld" = "HTTP error (%lld)";
+"Scraper Timeout" = "This is taking too long. Please check your connection and try again.";
+
+/* Premium Store */
+"Premium Load Failed" = "Failed to load premium product info.";
+"Premium Not Configured" = "The premium product may not be configured in the App Store yet.";
+"Purchase Pending" = "Purchase is pending approval.";
+"Restore Not Found" = "No purchases found to restore.";
+"Store Offline" = "You appear to be offline. Please check your internet connection and try again.";
+
+/* Notifications */
+"Price Alert Title" = "Price Alert!";
+"Price Alert Body %@ %@" = "%@: %@ — dropped below your target price!";
+
+/* Add Product - Manual Price Confirmation */
+"Confirm Price" = "Confirm Price";
+"Confirm Price Footer" = "If you enter the price you see on the product page, we'll compare it with the automatically fetched price and let you know if they don't match.";
+"Price Mismatch Title" = "Price Mismatch";
+"Price Mismatch Message" = "The automatically fetched price and the price you entered are quite different. Which one should we use?";
+"Use Auto Price %@" = "Use Fetched Price (%@)";
+"Use My Price %@" = "Use My Price (%@)";
+
+/* Add Product - Clipboard */
+"Use Clipboard Link" = "Use link from clipboard";
+
+/* Privacy - Tracking (ATT) */
+"Personalized Ads" = "Personalized Ads";
+"Personalized Ads Footer" = "If you allow tracking, ads are personalized to your interests. If you don't, every feature of the app keeps working exactly the same — only the ads are not personalized.";
+"Tracking Status" = "Tracking Permission";
+"Tracking Authorized" = "Allowed";
+"Tracking Denied" = "Not allowed";
+"Tracking Restricted" = "Restricted";
+"Tracking Not Determined" = "Not asked yet";
+"Allow Tracking" = "Choose Tracking Preference";
+"Change In Settings" = "Change in Settings";

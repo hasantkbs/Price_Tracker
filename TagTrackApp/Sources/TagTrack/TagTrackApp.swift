@@ -1,5 +1,4 @@
 import SwiftUI
-import GoogleMobileAds
 
 @main
 struct TagTrackApp: App {
@@ -8,11 +7,6 @@ struct TagTrackApp: App {
 
     init() {
         BackgroundPriceCheckService.shared.register()
-        GADMobileAds.sharedInstance().start { _ in
-            Task { @MainActor in
-                AdService.shared.preloadAll()
-            }
-        }
     }
 
     var body: some Scene {
@@ -24,6 +18,14 @@ struct TagTrackApp: App {
                 } else {
                     ContentView()
                         .transition(.opacity)
+                        .onAppear {
+                            // scenePhase .active'e güvenmek yerine burada tetikleniyor:
+                            // .onChange(of: scenePhase) soğuk başlatmada ilk .active
+                            // geçişini bazı iOS sürümlerinde/cihazlarda kaçırabiliyor
+                            // (Apple review'da ATT diyaloğu hiç görünmedi şikayeti buydu).
+                            // onAppear, gerçek UI görünür olduğunda güvenilir şekilde ateşlenir.
+                            TrackingAuthorizationService.requestAndStartAdsIfNeeded()
+                        }
                 }
             }
             .animation(.easeInOut(duration: 0.45), value: showSplash)
@@ -39,7 +41,7 @@ struct TagTrackApp: App {
         .onChange(of: scenePhase) { phase in
             switch phase {
             case .active:
-                TrackingAuthorizationService.requestIfNeeded()
+                TrackingAuthorizationService.requestAndStartAdsIfNeeded()
                 BackgroundPriceCheckService.shared.scheduleNextCheck()
                 Task { await PriceCheckService.shared.checkAllPrices() }
                 if let vc = UIApplication.shared.rootViewController {

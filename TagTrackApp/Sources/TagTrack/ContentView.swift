@@ -1,15 +1,17 @@
 import SwiftUI
 
 struct ContentView: View {
+    @ObservedObject private var langManager = LanguageManager.shared
+    
     var body: some View {
         TabView {
             ProductsView()
                 .tabItem {
-                    Label("Ürünler", systemImage: "tag.fill")
+                    Label("Products".localized(), systemImage: "tag.fill")
                 }
             SettingsView()
                 .tabItem {
-                    Label("Ayarlar", systemImage: "gearshape.fill")
+                    Label("Settings".localized(), systemImage: "gearshape.fill")
                 }
         }
     }

@@ -50,7 +50,7 @@
 - [x] **SettingsView** Premium UI
 - [x] **5 ürün ücretsiz limiti**
 - [ ] **App Store Connect'te ürün oluşturun:**
-  - Product ID: `com.algorix.pricetracker.premium`
+  - Product ID: `TagTrackPurchase`
   - Type: Non-Consumable
   - Price Tier: seçin
 - [ ] **Sandbox test:** TestFlight ile sandbox hesabı kullanarak satın alma akışını doğrulayın
@@ -69,7 +69,7 @@ Eğer premium özellik App Store Connect'e yüklenmeden veya kod implemente edil
 
 - [x] **BGTaskScheduler kaydı ve schedule:**
   ```swift
-  BGTaskScheduler.shared.register(forTaskWithIdentifier: "com.algorix.pricetracker.pricecheck", using: nil) { task in
+  BGTaskScheduler.shared.register(forTaskWithIdentifier: "com.tagtrack.app.pricecheck", using: nil) { task in
       self.handleAppRefresh(task: task as! BGAppRefreshTask)
   }
   ```
@@ -90,7 +90,7 @@ Eğer premium özellik App Store Connect'e yüklenmeden veya kod implemente edil
 
 ### Yapılması gerekenler:
 
-- [ ] **AdMob hesabında** bundle ID `com.algorix.pricetracker` ile uygulama oluşturun
+- [ ] **AdMob hesabında** bundle ID `com.tagtrack.app` ile uygulama oluşturun
 - [ ] **Üç reklam birimi oluşturun:** Banner, Rewarded, Interstitial
 - [ ] **`project.yml` Release config** — gerçek ID'leri girin:
   ```yaml
@@ -273,7 +273,7 @@ Info.plist'te 15 SKAdNetwork ID'si tanımlı. Google AdMob sürekli yeni network
   - Kategori: Utilities veya Shopping
   - Destek URL: https://algorix.com.tr
   - Pazarlama URL: https://algorix.com.tr/pricetracker (isteğe bağlı)
-  - Gizlilik Politikası URL: https://algorix.com.tr/privacy ✅ (Settings'te mevcut)
+  - Gizlilik Politikası URL: https://privacy.algorixstudio.com ✅ (Settings'te mevcut)
   - Yasal Şartlar URL: https://algorix.com.tr/terms ✅ (Settings'te mevcut)
 - [ ] **Ekran görüntüleri (screenshots):**
   - 6.7" iPhone: 1290×2796 (iPhone 14 Pro Max)
@@ -316,7 +316,7 @@ Info.plist'te 15 SKAdNetwork ID'si tanımlı. Google AdMob sürekli yeni network
 - Bildirim isteği sadece kullanıcı toggle'ı açtığında tetikleniyor ✅
 
 ### İyileştirme:
-- [ ] Bildirim izni uygulama ilk açıldığında değil, kullanıcı ilk alarm kurduğunda istenmeli. Şu anda `onAppear`'da direkt isteniyor (`PriceTrackerApp.swift:31`). Daha iyi UX için erteleyin.
+- [ ] Bildirim izni uygulama ilk açıldığında değil, kullanıcı ilk alarm kurduğunda istenmeli. Şu anda `onAppear`'da direkt isteniyor (`TagTrackApp.swift:31`). Daha iyi UX için erteleyin.
 
 ---
 
@@ -336,7 +336,7 @@ Info.plist'te 15 SKAdNetwork ID'si tanımlı. Google AdMob sürekli yeni network
 **Guideline:** 5.1.1 — Privacy
 **Durum:** ✅ Mevcut
 
-- SettingsView → Gizlilik Politikası linki: https://algorix.com.tr/privacy ✅
+- SettingsView → Gizlilik Politikası linki: https://privacy.algorixstudio.com ✅
 - SettingsView → Kullanım Şartları linki: https://algorix.com.tr/terms ✅
 - Her iki sayfanın da erişilebilir olduğunu doğrulayın ⚠️
 

@@ -8,7 +8,7 @@ Bu liste, uygulamanın markete gönderilmesi için **sizin tarafınızdan** yap�
     - İsim: `TagTrack`
     - Bundle ID: `com.tagtrack.app`
 - [ ] **IAP (Uygulama İçi Satın Alma)** ürününü oluşturun:
-    - ID: `com.tagtrack.app.premium`
+    - ID: `TagTrackPurchase`
     - Tip: Non-Consumable (Kalıcı)
 - [ ] **AdMob Interstitial ID:** AdMob panelinden "Geçiş Reklamı" birimi oluşturun ve ID'yi bana iletin veya `project.yml` içinde güncelleyin.
 

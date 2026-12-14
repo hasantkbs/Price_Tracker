@@ -13,9 +13,18 @@ class AdService: NSObject, ObservableObject {
         static let interstitial = "ca-app-pub-3940256099942544/4411468910"
     }
 
+    private var isTestingMode: Bool {
+        #if DEBUG
+        return true
+        #else
+        return false
+        #endif
+    }
+
     /// Release'te henüz production interstitial yoksa Google test birimi yüklenmesin.
     private var interstitialAdsEnabled: Bool {
-        !AdUnitID.interstitial.contains(TestAdUnitID.publisherPrefix)
+        if isTestingMode { return false }
+        return !AdUnitID.interstitial.contains(TestAdUnitID.publisherPrefix)
     }
 
     enum AdUnitID {
@@ -32,6 +41,9 @@ class AdService: NSObject, ObservableObject {
 
     @Published var rewardedAdReady     = false
     @Published var interstitialAdReady = false
+    /// GADMobileAds.start() tamamlanana kadar (yani ATT kararı verilene kadar) false kalır.
+    /// BannerAdView bu bayrağı bekleyerek ATT diyaloğundan önce reklam isteği atılmasını önler.
+    @Published private(set) var isSDKReady = false
 
     private var rewardedAd:     GADRewardedAd?
     private var interstitialAd: GADInterstitialAd?
@@ -47,14 +59,49 @@ class AdService: NSObject, ObservableObject {
         super.init()
     }
 
-    var bannerAdUnitID: String { AdUnitID.banner }
+    var bannerAdUnitID: String {
+        isTestingMode ? TestAdUnitID.banner : AdUnitID.banner
+    }
 
     func preloadAll() {
+        // Premium kullanıcılar için hiçbir reklam isteği atılmaz (banner/interstitial/
+        // rewarded). isSDKReady false kalır: BannerAdView yükleme yapmaz; ProductsView
+        // zaten Premium'da BannerAdView'ı görünüm ağacından tamamen çıkarır.
+        //
+        // Not: Bu kontrol, açılışta StoreKit entitlement kontrolü (refreshEntitlements)
+        // henüz tamamlanmadan preloadAll() çağrılırsa isPremium hâlâ varsayılan false
+        // olabileceğinden kusursuz değildir — Premium bir kullanıcı için nadiren tek bir
+        // reklam isteği yine de atılabilir. Bu yarış durumu, refreshEntitlements
+        // tamamlandığında çağrılan disableAdsForPremium() ile anında temizlenir (aşağıya
+        // bakın); hiçbir reklam SUNULMAZ. StoreKit'in ağ turu tamamlanana kadar reklam
+        // SDK başlatmasını bloke etmek, ücretsiz kullanıcıların açılışta reklam
+        // doluluğunu gecikmeye uğratırdı — bu yüzden bilinçli olarak tercih edilmedi.
+        guard !PremiumStoreService.shared.isPremium else { return }
+        isSDKReady = true
         loadRewarded()
         if interstitialAdsEnabled { loadInterstitial() }
     }
 
+    /// `PremiumStoreService.refreshEntitlements()` doğrulanmış bir Premium bulduğunda
+    /// çağrılır (satın alma, geri yükleme ya da açılıştaki entitlement kontrolü sonrası).
+    /// Önbellekte bekleyen reklam nesnelerini atar; bu olmadan, satın alma anında zaten
+    /// yüklenmiş bir rewarded/interstitial reklam Premium aktivasyonundan SONRA hâlâ
+    /// sunulabilirdi.
+    func disableAdsForPremium() {
+        rewardedAd = nil
+        rewardedAdReady = false
+        interstitialAd = nil
+        interstitialAdReady = false
+    }
+
     private func loadRewarded() {
+        // UMP consent henüz reklam isteğine izin vermiyorsa hiçbir istek atılmaz. Bu üç
+        // çağrı yolunun TEK, yetkili kontrol noktasıdır: preloadAll() (zaten startAds()
+        // üzerinden canRequestAds'i kontrol etmiş olsa da), showRewarded()'ın "reklam hazır
+        // değil" dalı (ÖNCEDEN bu kontrol OLMADAN doğrudan çağırıyordu — consent olmadan
+        // gerçek bir ağ isteği atılabiliyordu) ve sunumdan sonraki otomatik yeniden yükleme.
+        guard ConsentService.shared.canRequestAds else { return }
+
         GADRewardedAd.load(
             withAdUnitID: AdUnitID.rewarded,
             request: GADRequest()
@@ -72,11 +119,29 @@ class AdService: NSObject, ObservableObject {
         onRewarded: @escaping () -> Void,
         onSkipped:  @escaping () -> Void
     ) {
+        // Savunma amaçlı ikinci kontrol: çağıran taraf (ör. ProductsView) zaten Premium'u
+        // kendi tarafında kontrol ediyor, ama bu servis kendi başına da Premium bir
+        // kullanıcıya reklam sunmamalı — satın alma, bu ekran açıkken tamamlanmış olabilir.
+        guard !PremiumStoreService.shared.isPremium else {
+            onRewarded()
+            return
+        }
+
         guard let ad = rewardedAd else {
+            // loadRewarded() artık kendi içinde canRequestAds kontrolü yapıyor (yukarıya
+            // bakın) — consent yoksa bu çağrı hiçbir ağ isteği atmadan no-op olur.
             onRewarded()
             loadRewarded()
             return
         }
+
+        // Ekranda zaten bir modal (sheet/alert) varsa üstüne reklam sunmaya çalışmak
+        // çakışan sunuma yol açar; reklamı atlayıp akışı sürdür.
+        guard viewController.presentedViewController == nil else {
+            onSkipped()
+            return
+        }
+
         rewardedAd = nil
         rewardedAdReady = false
 
@@ -110,6 +175,11 @@ class AdService: NSObject, ObservableObject {
               openCount % interstitialEvery == 0,
               let ad = interstitialAd else { return }
 
+        // scenePhase her ön plana geçişte (ör. StoreKit satın alma sayfası kapanınca da)
+        // .active olur; o an ekranda zaten bir sheet/alert (ör. Premium ekranı) açıksa
+        // üstüne interstitial sunmaya çalışmak çakışan bir sunuma yol açar.
+        guard viewController.presentedViewController == nil else { return }
+
         ad.present(fromRootViewController: viewController)
         interstitialAd = nil
         interstitialAdReady = false
@@ -118,11 +188,39 @@ class AdService: NSObject, ObservableObject {
 }
 
 extension UIApplication {
+    /// Reklam SDK'sının sunum için kullanacağı kök view controller.
+    ///
+    /// Yalnızca `isKeyWindow`'a güvenilemiyor: iPad'de modal bir sunum sırasında veya
+    /// açılışın ilk anlarında hiçbir pencere key olmayabiliyor ve bu durumda nil dönüyordu
+    /// (BannerAdView'ın `rootViewController`'ı nil kalıyor, banner hiç yüklenmiyordu).
+    /// Önce ön plandaki aktif sahnenin key penceresi, bulunamazsa o sahnenin görünür ilk
+    /// penceresi kullanılır.
     var rootViewController: UIViewController? {
-        connectedScenes
+        let scenes = connectedScenes
             .compactMap { $0 as? UIWindowScene }
-            .flatMap { $0.windows }
-            .first { $0.isKeyWindow }?
-            .rootViewController
+            .sorted { $0.activationState.presentationRank < $1.activationState.presentationRank }
+
+        for scene in scenes {
+            if let keyRoot = scene.windows.first(where: { $0.isKeyWindow })?.rootViewController {
+                return keyRoot
+            }
+            if let visibleRoot = scene.windows.first(where: { !$0.isHidden })?.rootViewController {
+                return visibleRoot
+            }
+        }
+        return nil
+    }
+}
+
+private extension UIScene.ActivationState {
+    /// Ön plandaki aktif sahne her zaman önce denensin.
+    var presentationRank: Int {
+        switch self {
+        case .foregroundActive:   return 0
+        case .foregroundInactive: return 1
+        case .background:         return 2
+        case .unattached:         return 3
+        @unknown default:         return 4
+        }
     }
 }

@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 struct AddProductView: View {
     @Environment(\.dismiss) private var dismiss
@@ -9,20 +10,38 @@ struct AddProductView: View {
     @State private var targetPrice = ""
     @State private var enableAlert = false
     @State private var alertPrice = ""
+    @State private var manualPriceText = ""
 
     @State private var isFetchingPrice = false
     @State private var fetchedPrice: Double?
+    @State private var fetchCurrency: String?
     @State private var fetchSource: String?
     @State private var fetchError: String?
     @State private var isSaving = false
+    @State private var showPasteSuggestion = false
+    @State private var showPriceMismatchAlert = false
+    @State private var fetchTask: Task<Void, Never>?
+
+    private let priceMismatchThreshold = 0.15
 
     var body: some View {
-        NavigationView {
+        NavigationStack {
             Form {
+                if showPasteSuggestion && urlText.isEmpty {
+                    Section {
+                        Button(action: usePasteboardLink) {
+                            HStack {
+                                Image(systemName: "doc.on.clipboard")
+                                Text("Use Clipboard Link".localized())
+                            }
+                        }
+                    }
+                }
+
                 // URL Section
                 Section(
-                    header: Text("Ürün Bağlantısı"),
-                    footer: Text("URL girdikten sonra fiyatı otomatik çekeceğiz.")
+                    header: Text("Product Link".localized()),
+                    footer: Text("URL Footer".localized())
                 ) {
                     TextField("https://...", text: $urlText)
                         .textContentType(.URL)
@@ -32,16 +51,19 @@ struct AddProductView: View {
                         .submitLabel(.done)
                         .onSubmit { fetchPriceFromURL() }
 
-                    TextField("Ürün adı (opsiyonel)", text: $name)
+                    TextField("Product Name (Optional)".localized(), text: $name)
+                }
+                .task(id: urlText) {
+                    await autoFetchIfNeeded(for: urlText)
                 }
 
                 // Price Fetch Section
-                Section(header: Text("Mevcut Fiyat")) {
+                Section(header: Text("Current Price".localized())) {
                     if isFetchingPrice {
                         HStack {
                             ProgressView()
                                 .scaleEffect(0.85)
-                            Text("Fiyat çekiliyor...")
+                            Text("Fetching Price".localized())
                                 .foregroundColor(.secondary)
                                 .font(.subheadline)
                         }
@@ -50,17 +72,12 @@ struct AddProductView: View {
                             Image(systemName: "checkmark.circle.fill")
                                 .foregroundColor(.green)
                             VStack(alignment: .leading, spacing: 2) {
-                                Text(String(format: "%.2f ₺", price))
+                                Text(Currency.format(price, currency: fetchCurrency ?? Currency.fallback))
                                     .font(.headline)
                                     .foregroundColor(.green)
-                                if let source = fetchSource {
-                                    Text("Kaynak: \(sourceLabel(source))")
-                                        .font(.caption2)
-                                        .foregroundColor(.secondary)
-                                }
                             }
                             Spacer()
-                            Button("Yenile") { fetchPriceFromURL() }
+                            Button("Refresh".localized()) { fetchPriceFromURL() }
                                 .font(.caption)
                                 .foregroundColor(.blue)
                         }
@@ -68,7 +85,7 @@ struct AddProductView: View {
                         Button(action: fetchPriceFromURL) {
                             HStack {
                                 Image(systemName: "arrow.down.circle")
-                                Text("Fiyatı Otomatik Çek")
+                                Text("Fetch Price".localized())
                             }
                         }
                         .disabled(urlText.trimmingCharacters(in: .whitespaces).isEmpty)
@@ -81,10 +98,25 @@ struct AddProductView: View {
                     }
                 }
 
-                // Target Price
-                Section(footer: Text("Bu fiyata ulaştığında bildirim alabilirsiniz.")) {
+                // Confirm/Manual Price
+                Section(
+                    header: Text("Confirm Price".localized()),
+                    footer: Text("Confirm Price Footer".localized())
+                ) {
                     HStack {
-                        Text("Hedef Fiyat")
+                        Text("Confirm Price".localized())
+                        Spacer()
+                        TextField("0.00", text: $manualPriceText)
+                            .keyboardType(.decimalPad)
+                            .multilineTextAlignment(.trailing)
+                            .frame(width: 110)
+                    }
+                }
+
+                // Target Price
+                Section(footer: Text("Target Price Footer".localized())) {
+                    HStack {
+                        Text("Target Price".localized())
                         Spacer()
                         TextField("0.00", text: $targetPrice)
                             .keyboardType(.decimalPad)
@@ -94,11 +126,11 @@ struct AddProductView: View {
                 }
 
                 // Alert
-                Section(header: Text("Fiyat Alarmı")) {
-                    Toggle("Alarm kur", isOn: $enableAlert.animation())
+                Section(header: Text("Price Alarm".localized())) {
+                    Toggle("Enable Alarm".localized(), isOn: $enableAlert.animation())
                     if enableAlert {
                         HStack {
-                            Text("Alarm Fiyatı")
+                            Text("Alarm Price".localized())
                             Spacer()
                             TextField("0.00", text: $alertPrice)
                                 .keyboardType(.decimalPad)
@@ -108,49 +140,91 @@ struct AddProductView: View {
                     }
                 }
             }
-            .navigationTitle("Ürün Ekle")
+            .navigationTitle("Add Product".localized())
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .navigationBarLeading) {
-                    Button("İptal") { dismiss() }
+                    Button("Cancel".localized()) { dismiss() }
                 }
                 ToolbarItem(placement: .navigationBarTrailing) {
                     if isSaving {
                         ProgressView()
                     } else {
-                        Button("Ekle") { save() }
+                        Button("Add".localized()) { save() }
                             .fontWeight(.semibold)
                             .disabled(!canSave)
                     }
                 }
+            }
+            .onAppear {
+                if urlText.isEmpty && UIPasteboard.general.hasURLs {
+                    showPasteSuggestion = true
+                }
+            }
+            .alert("Price Mismatch Title".localized(), isPresented: $showPriceMismatchAlert) {
+                Button("Use Auto Price %@".localized(with: [
+                    Currency.format(fetchedPrice ?? 0, currency: fetchCurrency ?? Currency.fallback)
+                ])) {
+                    finalizeSave(useManual: false)
+                }
+                Button("Use My Price %@".localized(with: [
+                    Currency.format(manualPrice ?? 0, currency: fetchCurrency ?? Currency.fallback)
+                ])) {
+                    finalizeSave(useManual: true)
+                }
+                Button("Cancel".localized(), role: .cancel) {}
+            } message: {
+                Text("Price Mismatch Message".localized())
             }
         }
     }
 
     // MARK: - Logic
 
+    private var manualPrice: Double? {
+        let normalized = manualPriceText.trimmingCharacters(in: .whitespaces).replacingOccurrences(of: ",", with: ".")
+        guard let value = Double(normalized), value > 0 else { return nil }
+        return value
+    }
+
     private var canSave: Bool {
         !urlText.trimmingCharacters(in: .whitespaces).isEmpty
-            && fetchedPrice != nil
+            && (fetchedPrice != nil || manualPrice != nil)
             && !targetPrice.trimmingCharacters(in: .whitespaces).isEmpty
+    }
+
+    private func usePasteboardLink() {
+        let pasted = UIPasteboard.general.url?.absoluteString
+            ?? UIPasteboard.general.string?.trimmingCharacters(in: .whitespacesAndNewlines)
+        if let pasted, !pasted.isEmpty {
+            urlText = pasted
+        }
+        showPasteSuggestion = false
     }
 
     private func fetchPriceFromURL() {
         let trimmed = urlText.trimmingCharacters(in: .whitespaces)
         guard !trimmed.isEmpty else { return }
+
+        // Önceki (hâlâ süren) fetch'i iptal et — yazarken art arda tetiklenen
+        // istekler üst üste yığılıp eski bir yanıt yenisinin üzerine yazmasın.
+        fetchTask?.cancel()
         isFetchingPrice = true
         fetchError = nil
         fetchedPrice = nil
 
-        Task {
+        fetchTask = Task {
             do {
                 let result = try await WebScraperService.shared.fetchPrice(from: trimmed)
+                guard !Task.isCancelled else { return }
                 await MainActor.run {
                     fetchedPrice = result.price
+                    fetchCurrency = result.currency
                     fetchSource = result.source
                     isFetchingPrice = false
                 }
             } catch {
+                guard !Task.isCancelled else { return }
                 await MainActor.run {
                     fetchError = error.localizedDescription
                     isFetchingPrice = false
@@ -159,12 +233,64 @@ struct AddProductView: View {
         }
     }
 
+    /// URL alanı değiştikçe eski sonucu geçersiz kılar ve kullanıcı yazmayı bıraktıktan
+    /// kısa bir süre sonra (geçerli bir http(s) linki ise) fiyatı otomatik çeker.
+    private func autoFetchIfNeeded(for newValue: String) async {
+        if fetchedPrice != nil || fetchCurrency != nil || fetchSource != nil || fetchError != nil {
+            fetchedPrice = nil
+            fetchCurrency = nil
+            fetchSource = nil
+            fetchError = nil
+        }
+
+        let trimmed = newValue.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard isLikelyProductURL(trimmed) else { return }
+
+        try? await Task.sleep(nanoseconds: 700_000_000)
+        guard !Task.isCancelled, trimmed == urlText.trimmingCharacters(in: .whitespacesAndNewlines) else { return }
+        fetchPriceFromURL()
+    }
+
+    private func isLikelyProductURL(_ text: String) -> Bool {
+        guard let url = URL(string: text),
+              let scheme = url.scheme?.lowercased(), scheme == "http" || scheme == "https",
+              let host = url.host, host.contains(".")
+        else { return false }
+        return true
+    }
+
     private func save() {
         guard PremiumStoreService.shared.canAddMoreProducts else {
-            fetchError = "Ücretsiz planda en fazla \(PremiumStoreService.freeProductLimit) ürün ekleyebilirsiniz."
+            fetchError = "Free Plan Limit Message %lld".localized(with: [PremiumStoreService.freeProductLimit])
             return
         }
-        guard let currentPrice = fetchedPrice else { return }
+        guard fetchedPrice != nil || manualPrice != nil else { return }
+
+        // Otomatik çekilen ve kullanıcının kendi girdiği fiyat çok farklıysa
+        // (örn. sayfa yanlış eşleşme yaptıysa) hangisinin kullanılacağını sor.
+        if let auto = fetchedPrice, let manual = manualPrice {
+            let diff = abs(auto - manual) / max(auto, manual)
+            if diff > priceMismatchThreshold {
+                showPriceMismatchAlert = true
+                return
+            }
+        }
+        finalizeSave(useManual: fetchedPrice == nil)
+    }
+
+    private func finalizeSave(useManual: Bool) {
+        let currentPrice: Double
+        let source: String
+        if useManual, let manual = manualPrice {
+            currentPrice = manual
+            source = "manual"
+        } else if let auto = fetchedPrice {
+            currentPrice = auto
+            source = fetchSource ?? "manual"
+        } else {
+            return
+        }
+
         let targetVal = Double(targetPrice.replacingOccurrences(of: ",", with: ".")) ?? 0
         let alertVal = enableAlert
             ? Double(alertPrice.replacingOccurrences(of: ",", with: "."))
@@ -176,25 +302,16 @@ struct AddProductView: View {
             name: name.isEmpty ? nil : name,
             targetPrice: targetVal,
             currentPrice: currentPrice,
-            alertPrice: alertVal
+            alertPrice: alertVal,
+            currency: fetchCurrency ?? Currency.fallback
         )
-        let entry = PriceHistoryEntry(price: currentPrice, source: fetchSource ?? "auto")
+        let entry = PriceHistoryEntry(price: currentPrice, source: source)
         product.priceHistory.append(entry)
         product.lastCheckedAt = Date()
-        product.lastPriceSource = fetchSource
+        product.lastPriceSource = source
 
         LocalStorageService.shared.addProduct(product)
         onAdded()
         dismiss()
-    }
-
-    private func sourceLabel(_ source: String) -> String {
-        switch source {
-        case "json_ld":      return "JSON-LD"
-        case "meta_tags":    return "Meta Tag"
-        case "microdata":    return "Microdata"
-        case "html_pattern": return "HTML"
-        default:             return source
-        }
     }
 }

@@ -26,7 +26,7 @@ Uygulama, kullanıcının **manuel olarak eklediği** e-ticaret URL'lerinden fiy
 
 ## Background modes (fetch / processing)
 
-Kullanıcının ayarladığı aralıkta (1–24 saat) arka planda fiyat kontrolü yapılır; hedef fiyata ulaşıldığında yerel bildirim gönderilir. `BGTaskScheduler` identifier: `com.algorix.pricetracker.pricecheck`.
+Kullanıcının ayarladığı aralıkta (1–24 saat) arka planda fiyat kontrolü yapılır; hedef fiyata ulaşıldığında yerel bildirim gönderilir. `BGTaskScheduler` identifier: `com.tagtrack.app.pricecheck`.
 
 ## Web scraping ve katma değer (Guideline 4.2.5)
 
@@ -38,6 +38,18 @@ AdMob kullanılmaktadır. App Tracking Transparency izni, reklam kişiselleştir
 
 ## In-App Purchase (sandbox)
 
-Product ID: `com.algorix.pricetracker.premium` (Non-Consumable). Sandbox test hesabı ile Ayarlar → Premium satın alma test edilebilir.
+Product ID: `TagTrackPurchase` (Non-Consumable). Sandbox test hesabı ile Ayarlar → Premium satın alma test edilebilir.
+
+## In-App Purchase (sandbox) — English (for App Store Connect Notes field)
+
+The in-app purchase (Product ID: `TagTrackPurchase`) unlocks all premium features in TagTrack — an ad-free experience and unlimited tracked products (the free tier is limited to 3).
+
+To test:
+1. Open the app.
+2. Navigate to Settings > Premium.
+3. Tap "Upgrade to Premium".
+4. Complete the purchase using the Sandbox test account.
+
+No login is required — the app works entirely locally, with no account or sign-in.
 
 ---

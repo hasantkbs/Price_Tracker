@@ -14,8 +14,11 @@ class NotificationService {
               currentPrice <= alertPrice else { return }
 
         let content = UNMutableNotificationContent()
-        content.title = "Fiyat Alarmı!"
-        content.body = "\(product.displayName): \(formatPrice(currentPrice)) — hedef fiyatın altına düştü!"
+        content.title = "Price Alert Title".localized()
+        content.body = "Price Alert Body %@ %@".localized(with: [
+            product.displayName,
+            Currency.format(currentPrice, currency: product.currency),
+        ])
         content.sound = .default
 
         let trigger = UNTimeIntervalNotificationTrigger(timeInterval: 1, repeats: false)
@@ -25,9 +28,5 @@ class NotificationService {
             trigger: trigger
         )
         UNUserNotificationCenter.current().add(request) { _ in }
-    }
-
-    private func formatPrice(_ price: Double) -> String {
-        String(format: "%.2f ₺", price)
     }
 }

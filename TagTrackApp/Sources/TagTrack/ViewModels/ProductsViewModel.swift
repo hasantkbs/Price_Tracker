@@ -17,6 +17,20 @@ class ProductsViewModel: ObservableObject {
     // MARK: - Add
 
     func addProduct(url: String, name: String?, targetPrice: Double, currentPrice: Double, alertPrice: Double?) {
+        // Ücretsiz plan limiti SADECE View katmanında (ProductsView, AddProductView)
+        // kontrol edilmiyor — bu, uygulamanın canlı tek ekleme yolu olan
+        // AddProductView.finalizeSave() için zaten geçerli, ama bu metot (şu an hiçbir
+        // yerden çağrılmıyor olsa da) aynı güvenceyi kendi başına da taşımalı: ileride
+        // buraya bağlanacak herhangi bir UI, limiti atlayamasın.
+        guard PremiumStoreService.shared.canAddMoreProducts else {
+            // Değeri burada önceden biçimlendiriyoruz: ProductsView'daki alert
+            // `viewModel.errorMessage?.localized()` ile ikinci bir (argümansız) arama
+            // yapıyor; bilinmeyen bir anahtar için NSLocalizedString anahtarı olduğu
+            // gibi döndürür, yani zaten biçimlendirilmiş bu metin değişmeden geçer.
+            errorMessage = "Free Plan Limit Message %lld".localized(with: [PremiumStoreService.freeProductLimit])
+            return
+        }
+
         var product = Product(
             url: url,
             name: name,
@@ -45,7 +59,7 @@ class ProductsViewModel: ObservableObject {
         if let idx = products.firstIndex(where: { $0.id == product.id }) {
             products[idx] = product
         }
-        successMessage = "Ürün güncellendi"
+        successMessage = "Product Updated"
     }
 
     // MARK: - Price Check

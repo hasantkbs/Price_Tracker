@@ -1,0 +1,143 @@
+/* Genel */
+"OK" = "Tamam";
+"Cancel" = "İptal";
+"Delete" = "Sil";
+"Error" = "Hata";
+"Success" = "Başarılı";
+"Save" = "Kaydet";
+"Loading" = "Yükleniyor...";
+"Retry" = "Tekrar Dene";
+"Done" = "Bitti";
+
+/* Ayarlar Görünümü */
+"Settings" = "Ayarlar";
+"Premium" = "Premium";
+"Upgrade to Premium" = "Premium'a Yükselt";
+"Premium Active" = "Premium aktif";
+"Restore Purchases" = "Satın Almaları Geri Yükle";
+"Notifications" = "Bildirimler";
+"Price Alarm Notifications" = "Fiyat alarmı bildirimleri";
+"Notifications Off" = "Bildirimler kapalı. Fiyat alarmı çalışmayacak.";
+"Check Interval" = "Kontrol Sıklığı";
+"Check Interval Footer" = "Uygulama ön plana geçtiğinde tüm ürünler kontrol edilir. Arka plan kontrolü için bu aralık kullanılır.";
+"Premium Active Footer" = "Reklamsız ve sınırsız ürün takibi.";
+"Upgrade to Premium Footer" = "Premium: reklamsız deneyim ve sınırsız ürün.";
+"hours %lld" = "%lld saat";
+"Data" = "Veri";
+"Delete All Data" = "Tüm Verileri Sil";
+"Delete All Data Message" = "Takip ettiğiniz tüm ürünler ve yerel ayarlar kalıcı olarak silinecek.";
+"About" = "Hakkında";
+"App Version" = "Uygulama Versiyonu";
+"Developer" = "Geliştirici";
+"Privacy Policy" = "Gizlilik Politikası";
+"Terms of Service" = "Kullanım Şartları";
+
+/* Ürünler Görünümü */
+"Products" = "Ürünler";
+"No Products Tracked" = "Takip Edilen Ürün Yok";
+"Add Product Message" = "Sağ üstteki + butonuna basarak\nbir ürün ekleyin.";
+"Free Plan Limit Message %lld" = "Ücretsiz planda en fazla %lld ürün ekleyebilirsiniz. Premium ile sınırsız takip edin.";
+"Product Limit" = "Ürün Limiti";
+"Check Now" = "Kontrol Et";
+
+/* Ürün Ekle/Düzenle Görünümü */
+"Add Product" = "Ürün Ekle";
+"Edit Product" = "Ürünü Düzenle";
+"Product Link" = "Ürün Bağlantısı";
+"URL Footer" = "URL girdikten sonra fiyatı otomatik çekeceğiz.";
+"Fetch Price" = "Fiyatı Otomatik Çek";
+"Fetching Price" = "Fiyat çekiliyor...";
+"Current Price" = "Mevcut Fiyat";
+"Target Price" = "Hedef Fiyat";
+"Price Alarm" = "Fiyat Alarmı";
+"Alarm Price" = "Alarm fiyatı";
+"Price History" = "Fiyat Geçmişi";
+"No History Yet" = "Henüz geçmiş kayıt yok";
+"Product" = "Ürün";
+"Prices" = "Fiyatlar";
+"Alarm" = "Alarm";
+"Product Name" = "Ürün adı";
+"Product Name (Optional)" = "Ürün adı (opsiyonel)";
+"Open Product Page" = "Ürün sayfasını aç";
+"Initial Price" = "İlk Fiyat";
+"Data Source" = "Veri Kaynağı";
+"Check Price Now" = "Fiyatı şimdi kontrol et";
+"Checking Price" = "Kontrol ediliyor...";
+"Product Updated" = "Ürün güncellendi";
+"Refresh" = "Yenile";
+"Add" = "Ekle";
+"Target Price Footer" = "Bu fiyata ulaştığında bildirim alabilirsiniz.";
+"Enable Alarm" = "Alarm kur";
+"Source %@" = "Kaynak: %@";
+
+/* Ürün Satırı */
+"Current" = "Mevcut";
+"Target" = "Hedef";
+"Alarm" = "Alarm";
+"Last checked: %@" = "Son kontrol: %@";
+
+/* Legal Views */
+"Last Updated: June 18, 2026" = "Son Güncelleme: 18 Haziran 2026";
+"1. Data Collection" = "1. Veri Toplama";
+"Privacy_DataCollection_Detail" = "TagTrack, sadece takip ettiğiniz ürünlerin linklerini ve fiyat geçmişini yerel olarak cihazınızda saklar. Kişisel verileriniz izniniz olmadan üçüncü taraflarla paylaşılmaz.";
+"2. Advertisements" = "2. Reklamlar";
+"Privacy_Ads_Detail" = "Uygulama, reklam göstermek için Google AdMob kullanır. AdMob, size daha ilgi çekici reklamlar sunmak için cihaz tanımlayıcılarını kullanabilir.";
+"3. Contact Us" = "3. İletişim";
+"Privacy_Contact_Detail" = "Sorularınız, destek talepleriniz veya gizlilik politikamızla ilgili her konuda hasanntekbas@gmail.com adresinden bize ulaşabilirsiniz.";
+"1. Service Usage" = "1. Hizmet Kullanımı";
+"Terms_Usage_Detail" = "TagTrack, e-ticaret sitelerindeki fiyatları takip etmenize yardımcı olan bir araçtır. Fiyatların doğruluğu veya güncelliği konusunda garanti verilmez.";
+"2. Subscriptions" = "2. Premium Satın Alma";
+"Terms_Subs_Detail" = "Premium, Apple ID'nizde reklamsız deneyimi ve sınırsız ürün takibini KALICI olarak açan tek seferlik bir satın almadır. Yenilenmez ve iptal edilecek bir şey yoktur. Uygulamayı yeniden kurarsanız veya cihaz değiştirirseniz, erişiminizi \"Satın Almaları Geri Yükle\" ile geri kazanabilirsiniz.";
+"3. Disclaimer" = "3. Sorumluluk Reddi";
+"Terms_Disclaimer_Detail" = "Uygulamanın kullanımından doğabilecek herhangi bir maddi kayıptan TagTrack sorumlu tutulamaz.";
+
+/* Ayarlar - Dil */
+"App Language" = "Uygulama Dili";
+"Select Language" = "Dil Seçin";
+
+/* Açılış Ekranı */
+"App Tagline" = "AKILLI FİYAT TAKİBİ";
+
+/* Yasal Görünümler - Bağlantı */
+"View Online" = "Çevrimiçi Görüntüle";
+
+/* Scraper Hataları */
+"Scraper Invalid URL" = "Geçersiz URL";
+"Scraper Network Error %@" = "Ağ hatası: %@";
+"Scraper Price Not Found" = "Fiyat sayfada bulunamadı";
+"Scraper HTTP Error %lld" = "HTTP hatası (%lld)";
+"Scraper Timeout" = "Bu işlem çok uzun sürüyor. Bağlantınızı kontrol edip tekrar deneyin.";
+
+/* Premium Store */
+"Premium Load Failed" = "Premium ürün bilgisi yüklenemedi.";
+"Premium Not Configured" = "Premium ürün App Store'da henüz yapılandırılmamış olabilir.";
+"Purchase Pending" = "Satın alma onay bekliyor.";
+"Restore Not Found" = "Geri yüklenecek satın alma bulunamadı.";
+"Store Offline" = "Çevrimdışı görünüyorsunuz. Lütfen internet bağlantınızı kontrol edip tekrar deneyin.";
+
+/* Bildirimler */
+"Price Alert Title" = "Fiyat Alarmı!";
+"Price Alert Body %@ %@" = "%@: %@ — hedef fiyatının altına düştü!";
+
+/* Ürün Ekle - Manuel Fiyat Onayı */
+"Confirm Price" = "Fiyatı Onayla";
+"Confirm Price Footer" = "Ürün sayfasında gördüğünüz fiyatı buraya girerseniz, otomatik çekilen fiyatla karşılaştırıp uyuşmazsa size haber veririz.";
+"Price Mismatch Title" = "Fiyat Uyuşmuyor";
+"Price Mismatch Message" = "Otomatik çekilen fiyat ile girdiğiniz fiyat oldukça farklı. Hangisini kullanalım?";
+"Use Auto Price %@" = "Çekilen Fiyatı Kullan (%@)";
+"Use My Price %@" = "Girdiğim Fiyatı Kullan (%@)";
+
+/* Ürün Ekle - Pano */
+"Use Clipboard Link" = "Panodaki linki kullan";
+
+/* Gizlilik - İzleme İzni (ATT) */
+"Personalized Ads" = "Kişiselleştirilmiş Reklamlar";
+"Personalized Ads Footer" = "İzin verirseniz reklamlar ilgi alanlarınıza göre kişiselleştirilir. İzin vermezseniz uygulamanın tüm özellikleri aynı şekilde çalışmaya devam eder; yalnızca reklamlar kişiselleştirilmez.";
+"Tracking Status" = "İzleme İzni";
+"Tracking Authorized" = "İzin verildi";
+"Tracking Denied" = "İzin verilmedi";
+"Tracking Restricted" = "Kısıtlı";
+"Tracking Not Determined" = "Henüz sorulmadı";
+"Allow Tracking" = "İzleme İznini Seç";
+"Change In Settings" = "Ayarlar'da Değiştir";
+"Privacy Options" = "Gizlilik Seçenekleri";

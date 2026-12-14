@@ -1,7 +1,7 @@
 name: TagTrack
 
 options:
-  bundleIdPrefix: com.tagtrack
+  bundleIdPrefix: com.tagtrack.app
   deploymentTarget:
     iOS: "16.0"
 
@@ -10,6 +10,14 @@ packages:
   GoogleMobileAds:
     url: https://github.com/googleads/swift-package-manager-google-mobile-ads
     from: "11.0.0"
+  # UMP, GoogleMobileAds'in kendi paket manifestosu üzerinden zaten transitive olarak
+  # çözümleniyordu (Package.resolved'da 2.7.0) ama TagTrack target'ına product olarak
+  # bağlı değildi — bu yüzden Sources içinde `import UserMessagingPlatform` derlenemezdi.
+  # Zaten çözümlenmiş sürümle birebir aynı, exactVersion ile sabitlendi: GoogleMobileAds'in
+  # kendi bağımlılık aralığının dışına çıkıp gereksiz bir sürüm yükseltmesine yol açmasın.
+  GoogleUserMessagingPlatform:
+    url: https://github.com/googleads/swift-package-manager-google-user-messaging-platform.git
+    exactVersion: "2.7.0"
 
 targets:
   TagTrack:
@@ -45,6 +53,14 @@ targets:
         NSAppTransportSecurity:
           NSAllowsArbitraryLoads: true
           NSAllowsLocalNetworking: true
+
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        "UISupportedInterfaceOrientations~ipad":
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
 
         # ── Başlatma ekranı ───────────────────────────────────────────────────
         UILaunchScreen:
@@ -120,6 +136,8 @@ targets:
     dependencies:
       - package: GoogleMobileAds
         product: GoogleMobileAds
+      - package: GoogleUserMessagingPlatform
+        product: GoogleUserMessagingPlatform
 
     settings:
       base:
@@ -128,10 +146,15 @@ targets:
         PRODUCT_DISPLAY_NAME: TagTrack
         ASSETCATALOG_COMPILER_APPICON_NAME: TagTrackIcon
         IPHONEOS_DEPLOYMENT_TARGET: "16.0"
-        MARKETING_VERSION: "1.0.0"
-        CURRENT_PROJECT_VERSION: "1"
+        MARKETING_VERSION: "0.1"
+        CURRENT_PROJECT_VERSION: "7"
+        DEVELOPMENT_TEAM: U9Q5A2QGPJ
+        CODE_SIGN_STYLE: Automatic
+        # dSYM problemi çözümü
+        DEBUG_INFORMATION_FORMAT: "dwarf-with-dsym"
+        CLANG_ENABLE_CODE_COVERAGE: "NO"
         # IAP ürün kimliği — App Store Connect'te oluşturun
-        IAP_PREMIUM_PRODUCT_ID: com.tagtrack.app.premium
+        IAP_PREMIUM_PRODUCT_ID: TagTrackPurchase
       configs:
         Debug:
           # Google örnek / test ID'leri (geliştirme)
@@ -140,8 +163,27 @@ targets:
           GAD_REWARDED_UNIT_ID: ca-app-pub-3940256099942544/1712485313
           GAD_INTERSTITIAL_UNIT_ID: ca-app-pub-3940256099942544/4411468910
         Release:
-          # Production — interstitial henüz AdMob'da oluşturulmadı (geçici test ID)
+          # Production
           GAD_APP_ID: ca-app-pub-2093076492549135~7958038767
-          GAD_BANNER_UNIT_ID: ca-app-pub-2093076492549135/5977753004
-          GAD_REWARDED_UNIT_ID: ca-app-pub-2093076492549135/4561719237
-          GAD_INTERSTITIAL_UNIT_ID: ca-app-pub-3940256099942544/4411468910
+          GAD_BANNER_UNIT_ID: ca-app-pub-2093076492549135/6030032358
+          GAD_REWARDED_UNIT_ID: ca-app-pub-2093076492549135/7676110347
+          GAD_INTERSTITIAL_UNIT_ID: ca-app-pub-2093076492549135/7205337054
+
+# ── Şema — team ve StoreKit test config'i her `xcodegen generate`'de kalıcı olsun diye
+# burada tanımlanıyor (elle Xcode'da değiştirilirse bir sonraki generate'de silinirdi) ──
+schemes:
+  TagTrack:
+    build:
+      targets:
+        TagTrack: all
+    run:
+      config: Debug
+      storeKitConfiguration: TagTrack.storekit
+    test:
+      config: Debug
+    profile:
+      config: Release
+    analyze:
+      config: Debug
+    archive:
+      config: Release

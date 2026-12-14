@@ -37,37 +37,37 @@ struct EditProductView: View {
                 if isSaving {
                     ProgressView()
                 } else {
-                    Button("Kaydet") { save() }
+                    Button("Save".localized()) { save() }
                         .fontWeight(.semibold)
                 }
             }
         }
-        .alert("Başarılı", isPresented: Binding(
+        .alert("Success".localized(), isPresented: Binding(
             get: { viewModel.successMessage != nil },
             set: { if !$0 { viewModel.clearSuccess() } }
         )) {
-            Button("Tamam") { viewModel.clearSuccess() }
+            Button("OK".localized()) { viewModel.clearSuccess() }
         } message: {
-            Text(viewModel.successMessage ?? "")
+            Text(viewModel.successMessage?.localized() ?? "")
         }
-        .alert("Hata", isPresented: Binding(
+        .alert("Error".localized(), isPresented: Binding(
             get: { viewModel.errorMessage != nil },
             set: { if !$0 { viewModel.clearError() } }
         )) {
-            Button("Tamam") { viewModel.clearError() }
+            Button("OK".localized()) { viewModel.clearError() }
         } message: {
-            Text(viewModel.errorMessage ?? "")
+            Text(viewModel.errorMessage?.localized() ?? "")
         }
     }
 
     // MARK: - Sections
 
     private var productSection: some View {
-        Section(header: Text("Ürün")) {
-            TextField("Ürün adı", text: $name)
+        Section(header: Text("Product".localized())) {
+            TextField("Product Name".localized(), text: $name)
             if let productURL = URL(string: product.url) {
                 Link(destination: productURL) {
-                    Label("Ürün sayfasını aç", systemImage: "safari")
+                    Label("Open Product Page".localized(), systemImage: "safari")
                         .font(.footnote)
                 }
             }
@@ -75,18 +75,18 @@ struct EditProductView: View {
     }
 
     private var pricesSection: some View {
-        Section(header: Text("Fiyatlar")) {
-            infoRow(label: "Mevcut Fiyat",
-                    value: product.currentPrice.map { String(format: "%.2f ₺", $0) } ?? "—",
+        Section(header: Text("Prices".localized())) {
+            infoRow(label: "Current Price",
+                    value: product.currentPrice.map { Currency.format($0, currency: product.currency) } ?? "—",
                     valueColor: currentPriceColor)
-            infoRow(label: "İlk Fiyat",
-                    value: product.initialPrice.map { String(format: "%.2f ₺", $0) } ?? "—",
+            infoRow(label: "Initial Price",
+                    value: product.initialPrice.map { Currency.format($0, currency: product.currency) } ?? "—",
                     valueColor: .secondary)
             if let source = product.lastPriceSource {
-                infoRow(label: "Veri Kaynağı", value: source.uppercased(), valueColor: .secondary)
+                infoRow(label: "Data Source", value: source.uppercased(), valueColor: .secondary)
             }
             HStack {
-                Text("Hedef Fiyat")
+                Text("Target Price".localized())
                 Spacer()
                 TextField("0.00", text: $targetPrice)
                     .keyboardType(.decimalPad)
@@ -97,11 +97,11 @@ struct EditProductView: View {
     }
 
     private var alarmSection: some View {
-        Section(header: Text("Alarm")) {
-            Toggle("Fiyat alarmı", isOn: $alertEnabled.animation())
+        Section(header: Text("Alarm".localized())) {
+            Toggle("Price Alarm".localized(), isOn: $alertEnabled.animation())
             if alertEnabled {
                 HStack {
-                    Text("Alarm fiyatı")
+                    Text("Alarm Price".localized())
                     Spacer()
                     TextField("0.00", text: $alertPrice)
                         .keyboardType(.decimalPad)
@@ -121,7 +121,7 @@ struct EditProductView: View {
                     } else {
                         Image(systemName: "arrow.clockwise.circle")
                     }
-                    Text(isCheckingPrice ? "Kontrol ediliyor..." : "Fiyatı şimdi kontrol et")
+                    Text((isCheckingPrice ? "Checking Price" : "Check Price Now").localized())
                 }
             }
             .disabled(isCheckingPrice)
@@ -129,16 +129,16 @@ struct EditProductView: View {
     }
 
     private var historySection: some View {
-        Section(header: Text("Fiyat Geçmişi")) {
+        Section(header: Text("Price History".localized())) {
             if product.priceHistory.isEmpty {
-                Text("Henüz geçmiş kayıt yok")
+                Text("No History Yet".localized())
                     .font(.caption)
                     .foregroundColor(.secondary)
             } else {
                 ForEach(product.priceHistory.reversed().prefix(15)) { entry in
                     HStack {
                         VStack(alignment: .leading, spacing: 2) {
-                            Text(String(format: "%.2f ₺", entry.price))
+                            Text(Currency.format(entry.price, currency: product.currency))
                                 .font(.subheadline)
                                 .fontWeight(.medium)
                             if let source = entry.source {
@@ -162,7 +162,7 @@ struct EditProductView: View {
     @ViewBuilder
     private func infoRow(label: String, value: String, valueColor: Color) -> some View {
         HStack {
-            Text(label)
+            Text(label.localized())
             Spacer()
             Text(value).foregroundColor(valueColor)
         }
@@ -198,7 +198,7 @@ struct EditProductView: View {
         LocalStorageService.shared.updateProduct(updated)
         product = updated
         viewModel.loadProducts()
-        viewModel.successMessage = "Ürün güncellendi"
+        viewModel.successMessage = "Product Updated"
         isSaving = false
     }
 }

@@ -4,8 +4,8 @@
 
 | Alan | Değer |
 |------|--------|
-| Ad | Fiyat Takibi |
-| Bundle ID | com.algorix.pricetracker |
+| Ad | TagTrack |
+| Bundle ID | com.tagtrack.app |
 | Birincil dil | Türkçe |
 | Kategori (öneri) | Utilities veya Shopping |
 | Yaş derecesi | 4+ |
@@ -15,8 +15,8 @@
 
 | Alan | URL |
 |------|-----|
-| Destek | https://algorix.com.tr |
-| Gizlilik Politikası | https://algorix.com.tr/privacy |
+| Destek | https://privacy.algorixstudio.com |
+| Gizlilik Politikası | https://privacy.algorixstudio.com |
 | Kullanım Şartları | https://algorix.com.tr/terms |
 
 ## Açıklama (Türkçe)
@@ -62,7 +62,7 @@ fiyat,takip,indirim,alarm,e-ticaret,price,tracker,deal,shopping,ürün
 
 | Product ID | Tip | Açıklama |
 |------------|-----|----------|
-| com.algorix.pricetracker.premium | Non-Consumable | Reklamsız, sınırsız ürün takibi |
+| com.tagtrack.app.premium | Non-Consumable | Reklamsız, sınırsız ürün takibi |
 
 ## App Privacy (App Store Connect anketi)
 

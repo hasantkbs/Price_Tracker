@@ -55,7 +55,7 @@ struct SplashView: View {
                         .font(.system(size: 26, weight: .bold, design: .rounded))
                         .foregroundColor(.primary)
 
-                    Text("AKILLI FİYAT TAKİBİ")
+                    Text("App Tagline".localized())
                         .font(.system(size: 13, weight: .semibold))
                         .foregroundColor(.secondary)
                         .tracking(1.5)
